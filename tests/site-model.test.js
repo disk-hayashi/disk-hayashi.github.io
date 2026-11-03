@@ -12,12 +12,11 @@ test("derives all highlight statistics from source data", () => {
     awards: 3,
     researchOutputs: 9,
     reviewedPapers: 3,
-    patentApplications: 9,
     registeredPatents: 5,
     adoptedPatents: 1,
-    patentFamilies: 9,
-    pctApplications: 2,
+    domesticApplications: 9,
     overseasApplications: 3,
+    patentApplications: 12,
     domesticRegisteredPatents: 5,
     overseasRegisteredPatents: 1,
     totalRegisteredPatents: 6,
@@ -33,12 +32,12 @@ test("rejects a missing publication collection", () => {
   );
 });
 
-test("patent stats distinguish families, domestic grants, overseas grants, and total grants", () => {
+test("patent stats distinguish domestic and overseas applications and grants", () => {
   const { createSiteModel } = require("../lib/site-model.js");
   const model = createSiteModel(siteData);
-  assert.equal(model.stats.patentFamilies, 9);
-  assert.equal(model.stats.pctApplications, 2);
+  assert.equal(model.stats.domesticApplications, 9);
   assert.equal(model.stats.overseasApplications, 3);
+  assert.equal(model.stats.patentApplications, 12);
   assert.equal(model.stats.domesticRegisteredPatents, 5);
   assert.equal(model.stats.overseasRegisteredPatents, 1);
   assert.equal(model.stats.totalRegisteredPatents, 6);

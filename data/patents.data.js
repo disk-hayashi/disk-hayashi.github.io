@@ -116,14 +116,6 @@ module.exports = [
       "url": "https://www.j-platpat.inpit.go.jp/c1801/PU/JP-2024-077857/11/ja",
       "patentFamily": [
         {
-          "jaTitle": "分類装置及び貯蔵庫",
-          "enTitle": "Classification Device and Storage Cabinet",
-          "filingNumber": "PCT/JP2023/032987",
-          "country": "PCT",
-          "countryEn": "PCT",
-          "url": "https://patents.google.com/patent/WO2024116537A1/ja?oq=JP2023%2F032987"
-        },
-        {
           "jaTitle": "Sorting devices and storage",
           "enTitle": "Sorting Devices and Storage",
           "filingNumber": "CN202380054498.7A",
@@ -199,14 +191,6 @@ module.exports = [
       "countryEn": "Japan",
       "url": "https://www.j-platpat.inpit.go.jp/c1801/PU/JP-7758524/15/ja",
       "patentFamily": [
-        {
-          "jaTitle": "領域機器およびプログラム",
-          "enTitle": "Area Management Device and Program",
-          "filingNumber": "PCT/JP2022/024657",
-          "country": "PCT",
-          "countryEn": "PCT",
-          "url": "https://patents.google.com/patent/WO2023062880A1/ja?oq=WO%2F2023%2F062880"
-        },
         {
           "jaTitle": "領域管理機器およびプログラム",
           "enTitle": "Area Management Device and Program",

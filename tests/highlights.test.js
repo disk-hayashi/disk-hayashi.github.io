@@ -17,8 +17,9 @@ test("highlight cards use the agreed labels and data-driven counters", () => {
   assert.doesNotMatch(body, /id="stat-product-patent-number"/);
 
   const patentPage = read("ja/patents/index.html");
-  assert.match(patentPage, /<span class="summary-label">特許ファミリー<\/span>/);
-  assert.match(patentPage, /<span class="summary-label">PCT出願<\/span>/);
+  assert.match(patentPage, /<span class="summary-label">特許出願<\/span>/);
+  assert.match(patentPage, /<span class="summary-label">国内出願<\/span>/);
+  assert.doesNotMatch(patentPage, /PCT/);
   assert.match(patentPage, /<span class="summary-label">海外出願<\/span>/);
   assert.match(patentPage, /<span class="summary-label">登録特許<\/span>/);
 
@@ -51,4 +52,10 @@ test("Japanese publication navigation and heading are renamed to research presen
     const source = read(file);
     assert.doesNotMatch(source, /論文発表/);
   }
+});
+
+
+test("career page omits the selected internship section", () => {
+  const body = read("partials/body.shell.html");
+  assert.doesNotMatch(body, /主要インターンシップ|Selected Internships|Morgan Stanley/);
 });
