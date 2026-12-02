@@ -1,5 +1,27 @@
 module.exports = [
     {
+      "jaTitle": "認識システム、認識装置、及び認識方法",
+      "enTitle": "Recognition System, Recognition Device, and Recognition Method",
+      "authorsJa": "林 大介",
+      "authorsEn": "Daisuke Hayashi",
+      "filingNumber": "特願2025-080212",
+      "publicationNumber": "特開2026-184062",
+      "registrationNumber": "",
+      "filingDate": "2025年5月13日",
+      "filingDateEn": "May 13, 2025",
+      "publicationDate": "2026年11月26日",
+      "publicationDateEn": "Nov. 26, 2026",
+      "registrationDate": "",
+      "registrationDateEn": "",
+      "country": "日本",
+      "countryEn": "Japan",
+      "url": "https://www.j-platpat.inpit.go.jp/c1801/PU/JP-2026-184062/11/ja",
+      "filingDateISO": "2025-05-13",
+      "isPrimary": true,
+      "isRegistered": false,
+      "isProductUsed": true
+    },
+    {
       "jaTitle": "画像補正装置、貯蔵庫および画像補正方法",
       "enTitle": "Image Correction Device, Storage Cabinet, and Image Correction Method",
       "authorsJa": "林 大介, 樋口 晴彦, 稲田 圭介",

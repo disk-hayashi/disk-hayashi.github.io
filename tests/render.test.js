@@ -83,10 +83,10 @@ test("Japanese publication cards can use Japanese author names while English kee
 
 test("patent page summarizes total, domestic, overseas applications, and total grants", () => {
   const html = context("patents", "ja");
-  assert.match(html, /特許出願[\s\S]{0,200}<strong>12<\/strong>/);
-  assert.match(html, /国内出願[\s\S]{0,200}<strong>9<\/strong>/);
+  assert.match(html, /特許出願[\s\S]{0,200}<strong>13<\/strong>/);
+  assert.match(html, /国内出願[\s\S]{0,200}<strong>10<\/strong>/);
   assert.match(html, /海外出願[\s\S]{0,200}<strong>3<\/strong>/);
   assert.doesNotMatch(html, /PCT/);
   assert.match(html, /登録特許[\s\S]{0,200}<strong>6<\/strong>/);
-  assert.match(html, /採用特許[\s\S]{0,200}<strong>1<\/strong>/);
+  assert.match(html, /採用特許[\s\S]{0,200}<strong>2<\/strong>/);
 });
