@@ -9,6 +9,7 @@
       "leader": true,
       "featured": true,
       "productPatent": true,
+      "adoptedPatent": { "ja": "特開2026-184062", "en": "JP 2026-184062 A", "url": "https://www.j-platpat.inpit.go.jp/c1801/PU/JP-2026-184062/11/ja" },
       "links": {
         "ja": [
           {
@@ -65,6 +66,7 @@
       "enDesc": "Commercialized an automatic food listing function that recognizes ingredients from refrigerator-compartment camera images, serving as an early deployment that translated research into a user-facing service.",
       "leader": true,
       "productPatent": true,
+      "adoptedPatent": { "ja": "特許7842676", "en": "JP 7842676 B2", "url": "https://www.j-platpat.inpit.go.jp/c1801/PU/JP-2024-073155/11/ja" },
       "links": {
         "ja": [
           {
