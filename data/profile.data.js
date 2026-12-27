@@ -34,8 +34,6 @@ module.exports = {
       since: "2020.04",
       jaTitle: "株式会社日立製作所 研究開発グループ",
       enTitle: "Research & Development Group, Hitachi, Ltd.",
-      jaDetail: "研究員",
-      enDetail: "Researcher",
       schemaType: "Organization",
       schemaName: "Hitachi, Ltd."
     },

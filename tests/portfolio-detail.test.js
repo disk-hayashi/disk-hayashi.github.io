@@ -79,10 +79,12 @@ test("current research is directly linked from overview; listed author and peer-
   }
 });
 
-test("career shows researcher affiliation, verifiable credential and retains award links policy", () => {
+test("career retains affiliation without an added job-title label, verifiable credential and award links policy", () => {
   for (const lang of ["ja", "en"]) {
     const career = html("career", lang);
-    assert.ok(career.includes(lang === "ja" ? 'timeline-affiliation-sub">研究員<' : 'timeline-affiliation-sub">Researcher<'));
+    assert.ok(!career.includes(lang === "ja" ? 'timeline-affiliation-sub">研究員<' : 'timeline-affiliation-sub">Researcher<'));
+    const home = html("", lang);
+    assert.ok(!home.includes(lang === "ja" ? 'hero-brand-detail">研究員<' : 'hero-brand-detail">Researcher<'));
     assert.ok(career.includes(lang === "ja" ? "デジタル認証情報を確認" : "View Digital Credential"));
     assert.ok(career.includes(siteData.certifications[lang][0].url));
     assert.doesNotMatch(career, /ieice\.org\/iss\/et\/awards/);
