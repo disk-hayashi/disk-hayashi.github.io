@@ -1,4 +1,9 @@
 module.exports = {
+  // Current research focus, rendered on both overview pages.
+  researchSummary: {
+    ja: "リモートセンシング画像の物体検出を中心に、マルチスケール特徴表現と深層学習に基づく検出モデルの研究に取り組んでいます。",
+    en: "My research focuses on object detection in remote sensing images, particularly multi-scale feature refinement and deep learning-based detection."
+  },
   // Used both for the visible profile buttons and schema.org Person.sameAs.
   links: [
     {

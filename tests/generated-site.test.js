@@ -28,8 +28,8 @@ const sectionsByRoute = {
   "/ja/publications/": ["publications"],
   "/patents/": ["patents"],
   "/ja/patents/": ["patents"],
-  "/career/": ["awards", "career", "certifications", "societies"],
-  "/ja/career/": ["awards", "career", "certifications", "societies"],
+  "/career/": ["awards", "career", "certifications"],
+  "/ja/career/": ["awards", "career", "certifications"],
 };
 
 function routeFile(route) {

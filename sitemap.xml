@@ -17,22 +17,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://disk-hayashi.github.io/" />
   </url>
   <url>
-    <loc>https://disk-hayashi.github.io/projects/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disk-hayashi.github.io/projects/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://disk-hayashi.github.io/ja/projects/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://disk-hayashi.github.io/projects/" />
-  </url>
-  <url>
-    <loc>https://disk-hayashi.github.io/ja/projects/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://disk-hayashi.github.io/projects/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://disk-hayashi.github.io/ja/projects/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://disk-hayashi.github.io/projects/" />
-  </url>
-  <url>
     <loc>https://disk-hayashi.github.io/publications/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -47,6 +31,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://disk-hayashi.github.io/publications/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://disk-hayashi.github.io/ja/publications/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://disk-hayashi.github.io/publications/" />
+  </url>
+  <url>
+    <loc>https://disk-hayashi.github.io/projects/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disk-hayashi.github.io/projects/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://disk-hayashi.github.io/ja/projects/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disk-hayashi.github.io/projects/" />
+  </url>
+  <url>
+    <loc>https://disk-hayashi.github.io/ja/projects/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://disk-hayashi.github.io/projects/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://disk-hayashi.github.io/ja/projects/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://disk-hayashi.github.io/projects/" />
   </url>
   <url>
     <loc>https://disk-hayashi.github.io/patents/</loc>

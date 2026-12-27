@@ -48,7 +48,7 @@ test("navigation and highlight cards work without JavaScript", () => {
 test("English output uses English navigation and content", () => {
   const html = context("home", "en");
   assert.match(html, />Research Outputs</);
-  assert.match(html, />Real-World Impact<\/a>/);
+  assert.match(html, />Product Deployments<\/a>/);
   assert.doesNotMatch(html.slice(html.indexOf("<body")), /data-lang="ja"/);
 });
 
@@ -110,13 +110,13 @@ test("newly granted JP 7972097 is shown once in the registered group in both lan
     if (lang === "ja") {
       assert.match(card, /画像選定装置、画像選定方法及び収納庫システム/);
       assert.match(card, /2026年12月16日/);
-      assert.match(registered, /登録特許 <span class="count-note" data-group-count>\(6件\)/);
-      assert.match(published, /公開特許 <span class="count-note" data-group-count>\(4件\)/);
+      assert.match(registered, /国内登録特許 <span class="count-note" data-group-count>\(6件\)/);
+      assert.match(published, /国内公開特許 <span class="count-note" data-group-count>\(4件\)/);
     } else {
       assert.match(card, /Image Selection Device, Image Selection Method, and Storage System/);
       assert.match(card, /Dec\. 16, 2026/);
-      assert.match(registered, /Registered Patents <span class="count-note" data-group-count>\(6\)/);
-      assert.match(published, /Published Patents <span class="count-note" data-group-count>\(4\)/);
+      assert.match(registered, /Japanese Registered Patents <span class="count-note" data-group-count>\(6\)/);
+      assert.match(published, /Japanese Published Applications <span class="count-note" data-group-count>\(4\)/);
       assert.match(html, /Registered Patents<\/span><div class="summary-count"><strong>7<\/strong>/);
       assert.match(context("home", "en"), /Registered Patents[\s\S]{0,500}stat-number[^>]*>7</);
     }

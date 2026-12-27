@@ -673,6 +673,7 @@
   gap: 10px;
   margin: 0 0 16px;
 }
+.patent-scope { margin: -4px 0 16px; color: var(--muted); font-size: 0.82rem; line-height: 1.6; }
 .patent-summary-item {
   display: flex;
   flex-direction: column;

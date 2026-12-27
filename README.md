@@ -19,14 +19,14 @@ npm install
 
 | ファイル | 内容 |
 | --- | --- |
-| `data/profile.data.js` | プロフィールリンク（ORCID等）、所属・学歴 |
+| `data/profile.data.js` | プロフィールリンク（ORCID等）、所属・学歴、現在の研究テーマ |
 | `data/publications.data.js` | 論文・国際会議・国内会議 |
 | `data/patents.data.js` | 特許 |
-| `data/products.data.js` | 製品化・社会実装プロジェクト |
+| `data/products.data.js` | 製品化プロジェクト |
 | `data/research-projects.data.js` | 研究プロジェクト |
 | `data/awards.data.js` | 受賞歴 |
 | `data/certifications.data.js` | 資格・認定 |
-| `data/societies.data.js` | 所属学会 |
+| `data/societies.data.js` | 所属学会（公開ページには非表示・データのみ保持） |
 | `site.config.js` | サイトの基準 URL |
 | `partials/body.shell.html` | ページ共通の本文構造と固定文言 |
 | `assets/css/site.css` | 表示スタイル |
@@ -36,14 +36,16 @@ npm install
 
 ### 日常的な更新の早見表
 
-- ORCID・その他プロフィールリンクや所属を更新する → `data/profile.data.js`（日英ページ・構造化データに自動反映）
+- ORCID・その他プロフィールリンク、所属や研究テーマを更新する → `data/profile.data.js`（日英ページに自動反映。リンクと所属は構造化データにも反映）
 - 論文・学会発表を追加する → `data/publications.data.js`
 - 特許を追加・更新する → `data/patents.data.js`
-- 社会実装プロジェクトを追加する → `data/products.data.js`
+- 製品化プロジェクトを追加する → `data/products.data.js`
 - 研究プロジェクトを追加する → `data/research-projects.data.js`
 - 受賞を追加・更新する → `data/awards.data.js`（根拠リンクは任意の `source: { url, jaLabel, enLabel }` で設定）
-- 資格・所属学会を更新する → 対応する `data/*.data.js`
-- Hero、ナビゲーションなど固定表示を変更する → `partials/body.shell.html`
+- 資格を更新する → `data/certifications.data.js`
+- 所属学会は公開ページには表示せず、`data/societies.data.js` にデータのみ保持
+- Hero・ハイライトなど固定表示を変更する → `partials/body.shell.html`
+- メニューの順番・名称、ページタイトルを変更する → `lib/render.js`
 - 見た目を変更する → `assets/css/site.css`
 
 通常のコンテンツ更新では、`lib/` や生成済み `index.html` を直接編集する必要はありません。更新後は `npm test` を実行してください。`npm test` はビルドも含むため、テストが成功すれば生成ファイルも最新化されます。
