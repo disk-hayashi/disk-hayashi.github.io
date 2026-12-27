@@ -7,7 +7,6 @@ const { pages, renderPage } = require("../lib/render.js");
 
 const ORCID = "https://orcid.org/0009-0002-1538-2171";
 const MI_URL = "https://www.hitachi.co.jp/rd/careers/lab/ai/02.html";
-const ET_URL = "https://www.ieice.org/iss/et/awards/";
 
 function render(key, lang, data = siteData) {
   return renderPage({
@@ -45,15 +44,15 @@ test("all ten pages derive Person.sameAs from the same canonical profile links",
   }
 });
 
-test("both award pages match ORCID award names and actual award months and provide evidence links", () => {
+test("both award pages match ORCID award names and actual award months and retain only the MI evidence link", () => {
   const expected = {
     ja: [
       ["令和5年度MI研究奨励賞", "2024年6月", MI_URL, "医用画像研究会（MI）"],
-      ["平成30年度ET研究奨励賞", "2019年11月", ET_URL, "教育工学研究会（ET）"]
+      ["平成30年度ET研究奨励賞", "2019年11月", null, "教育工学研究会（ET）"]
     ],
     en: [
       ["FY2023 Medical Imaging Research Encouragement Award", "June 2024", MI_URL, "Technical Committee on Medical Imaging"],
-      ["FY2018 Educational Technology Research Encouragement Award", "Nov. 2019", ET_URL, "Technical Committee on Educational Technology"]
+      ["FY2018 Educational Technology Research Encouragement Award", "Nov. 2019", null, "Technical Committee on Educational Technology"]
     ]
   };
   for (const lang of ["ja", "en"]) {
@@ -67,8 +66,12 @@ test("both award pages match ORCID award names and actual award months and provi
       assert.ok(card, title);
       assert.ok(card.includes(month), month);
       assert.ok(card.includes(committee), committee);
-      assert.ok(card.includes('href="' + url + '"'), url);
-      assert.match(card, /target="_blank" rel="noopener noreferrer"/);
+      if (url) {
+        assert.ok(card.includes('href="' + url + '"'), url);
+        assert.match(card, /target="_blank" rel="noopener noreferrer"/);
+      } else {
+        assert.doesNotMatch(card, /<a\b|class="award-links"/);
+      }
     }
     assert.match(cards[1], /class="award-note"/);
   }

@@ -24,11 +24,6 @@ module.exports = [
     "jaTitle": "平成30年度ET研究奨励賞",
     "enTitle": "FY2018 Educational Technology Research Encouragement Award",
     "jaMeta": "2019年11月 電子情報通信学会 教育工学研究会（ET）",
-    "enMeta": "Nov. 2019, IEICE, Technical Committee on Educational Technology",
-    "source": {
-      "url": "https://www.ieice.org/iss/et/awards/",
-      "jaLabel": "電子情報通信学会（受賞者一覧）",
-      "enLabel": "IEICE (Award recipients)"
-    }
+    "enMeta": "Nov. 2019, IEICE, Technical Committee on Educational Technology"
   }
 ];
