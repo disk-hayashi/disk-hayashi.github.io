@@ -1,3 +1,5 @@
+const miAward = require("./awards.data.js").find((award) => award.id === "mi-fy2023");
+
 module.exports = [
   {
     jaTitle: "医療AI",
@@ -12,13 +14,13 @@ module.exports = [
       "対象: 統合失調症・アルツハイマー病・健常者の3クラス分類",
       "精度: 96.5%",
       "成果: 電子情報通信学会 医用画像研究会(MI)で発表",
-      "受賞: 令和5年度MI研究奨励賞（66件中3件選出、日立初）"
+      `受賞: ${miAward.jaTitle}（${miAward.jaNote}）`
     ],
     enHighlights: [
       "Task: 3-class classification of schizophrenia, Alzheimer’s disease, and healthy controls",
       "Accuracy: 96.5%",
       "Presented at the IEICE Medical Imaging Research Meeting (MI)",
-      "Received the FY2023 MI Research Encouragement Award; 3 selected out of 66 presentations"
+      `Received the ${miAward.enTitle}; 3 selected out of 66 presentations`
     ],
     labels: [
       { type: "award", ja: "受賞", en: "Award" },

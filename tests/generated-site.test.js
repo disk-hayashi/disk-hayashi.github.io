@@ -69,6 +69,7 @@ test("build emits all ten public routes with their page-specific sections", () =
 
 test("sitemap lists each public route exactly once", () => {
   const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
+  assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/);
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   assert.deepEqual(locations.sort(), routes.map((route) => `${baseUrl}${route}`).sort());
 });

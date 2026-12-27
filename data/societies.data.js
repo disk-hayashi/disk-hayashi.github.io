@@ -7,7 +7,7 @@ module.exports = [
   },
   {
     jaTitle: "電子情報通信学会",
-    enTitle: "IEICE",
+    enTitle: "Institute of Electronics, Information and Communication Engineers (IEICE)",
     periodJa: "2018.02–現在",
     periodEn: "Feb. 2018–Present"
   }

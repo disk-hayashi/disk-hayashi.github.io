@@ -19,6 +19,7 @@ npm install
 
 | ファイル | 内容 |
 | --- | --- |
+| `data/profile.data.js` | プロフィールリンク（ORCID等）、所属・学歴 |
 | `data/publications.data.js` | 論文・国際会議・国内会議 |
 | `data/patents.data.js` | 特許 |
 | `data/products.data.js` | 製品化・社会実装プロジェクト |
@@ -35,11 +36,12 @@ npm install
 
 ### 日常的な更新の早見表
 
+- ORCID・その他プロフィールリンクや所属を更新する → `data/profile.data.js`（日英ページ・構造化データに自動反映）
 - 論文・学会発表を追加する → `data/publications.data.js`
 - 特許を追加・更新する → `data/patents.data.js`
 - 社会実装プロジェクトを追加する → `data/products.data.js`
 - 研究プロジェクトを追加する → `data/research-projects.data.js`
-- 受賞を追加する → `data/awards.data.js`
+- 受賞を追加・更新する → `data/awards.data.js`（根拠リンクは任意の `source: { url, jaLabel, enLabel }` で設定）
 - 資格・所属学会を更新する → 対応する `data/*.data.js`
 - Hero、ナビゲーションなど固定表示を変更する → `partials/body.shell.html`
 - 見た目を変更する → `assets/css/site.css`
