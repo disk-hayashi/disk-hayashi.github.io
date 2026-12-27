@@ -23,6 +23,7 @@
           <div id="hero-affiliations" class="hero-brand-grid"></div>
 
           <p id="research-summary" class="lead"></p>
+          <p id="featured-publication" class="featured-publication"></p>
 
           <div class="hero-actions">
             <div id="profile-links" class="hero-links"></div>
@@ -120,6 +121,7 @@
         </div>
 
         <div id="publication-summary" class="publication-summary" aria-label="Publication summary"></div>
+        <p id="publication-scope" class="portfolio-scope"></p>
 
         <h3 class="group-title"><span data-lang="ja">ジャーナル論文</span><span data-lang="en">Journal Papers</span><span class="count-note" id="journal-count-note"></span></h3>
         <div id="journal-list" class="publication-grid-2"></div>
@@ -153,13 +155,15 @@
           <input id="patent-search" class="search-input" type="text" placeholder="Search patents / 特許検索" />
           <label class="sr-only" for="type-filter"><span data-lang="ja">属性で絞り込む</span><span data-lang="en">Filter by tag</span></label>
           <select id="type-filter" class="select-input">
-            <option value="">All tags / すべての属性</option>
-            <option value="primary">Primary / 主発明</option>
-            <option value="registered">Registered / 登録特許</option>
-            <option value="product">Used in Product / 採用特許</option>
+            <option value="" data-lang="ja">すべての属性</option><option value="" data-lang="en">All attributes</option>
+            <option value="primary" data-lang="ja">主発明</option><option value="primary" data-lang="en">Lead Inventor</option>
+            <option value="registered" data-lang="ja">国内登録特許</option><option value="registered" data-lang="en">Registered in Japan</option>
+            <option value="product" data-lang="ja">採用特許</option><option value="product" data-lang="en">Used in Product</option>
+            <option value="overseas" data-lang="ja">海外出願あり</option><option value="overseas" data-lang="en">Overseas Filings</option>
+            <option value="overseas-registered" data-lang="ja">海外登録あり</option><option value="overseas-registered" data-lang="en">Overseas Grants</option>
           </select>
         </div>
-        <p id="patent-filter-status" class="sr-only" aria-live="polite"></p>
+        <p id="patent-filter-status" class="patent-filter-status" aria-live="polite"></p>
 
         <div id="all-patent-list" class="patent-section-list"></div>
       </div>

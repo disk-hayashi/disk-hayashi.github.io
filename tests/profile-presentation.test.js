@@ -67,7 +67,8 @@ test("product deployment headings and metadata follow the new terminology while 
     assert.ok(html.includes('<title>' + name + ' |'));
     assert.equal([...html.matchAll(/<article class="product-hero-card /g)].length, siteData.topProductCards.length);
     for (const item of siteData.topProductCards) {
-      for (const link of [...item.links[lang], item.adoptedPatent]) {
+      const patent = siteData.patents.find(p => p.publicationNumber === item.adoptedPatent.publicationNumber);
+      for (const link of [...item.links[lang], patent]) {
         assert.ok(html.includes('href="' + link.url + '"'), link.url);
       }
     }

@@ -37,9 +37,9 @@ npm install
 ### 日常的な更新の早見表
 
 - ORCID・その他プロフィールリンク、所属や研究テーマを更新する → `data/profile.data.js`（日英ページに自動反映。リンクと所属は構造化データにも反映）
-- 論文・学会発表を追加する → `data/publications.data.js`
+- 論文・学会発表を追加する → `data/publications.data.js`（トップページの注目研究発表は `data/profile.data.js` の `featuredPublicationId` から既存業績の `id` を指定）
 - 特許を追加・更新する → `data/patents.data.js`
-- 製品化プロジェクトを追加する → `data/products.data.js`
+- 製品化プロジェクトを追加する → `data/products.data.js`（研究開発内容と製品への適用、情報源の分類、採用特許の公開番号を設定。特許詳細と公式データベースへのリンクは `data/patents.data.js` から自動生成）
 - 研究プロジェクトを追加する → `data/research-projects.data.js`
 - 受賞を追加・更新する → `data/awards.data.js`（根拠リンクは任意の `source: { url, jaLabel, enLabel }` で設定）
 - 資格を更新する → `data/certifications.data.js`

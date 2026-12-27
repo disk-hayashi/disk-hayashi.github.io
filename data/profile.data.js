@@ -4,16 +4,18 @@ module.exports = {
     ja: "リモートセンシング画像の物体検出を中心に、マルチスケール特徴表現と深層学習に基づく検出モデルの研究に取り組んでいます。",
     en: "My research focuses on object detection in remote sensing images, particularly multi-scale feature refinement and deep learning-based detection."
   },
+  // Reference a publication ID from publications.data.js.
+  featuredPublicationId: "acfi-detr-2026",
   // Used both for the visible profile buttons and schema.org Person.sameAs.
   links: [
     {
-      label: "in",
+      label: "LinkedIn",
       ariaLabel: "LinkedIn",
       className: "btn-linkedin",
       url: "https://www.linkedin.com/in/daisuke-hayashi/"
     },
     {
-      label: "Scholar",
+      label: "Google Scholar",
       ariaLabel: "Google Scholar",
       className: "btn-social wide",
       url: "https://scholar.google.com/citations?hl=ja&user=mHRLTWoAAAAJ"
@@ -32,6 +34,8 @@ module.exports = {
       since: "2020.04",
       jaTitle: "株式会社日立製作所 研究開発グループ",
       enTitle: "Research & Development Group, Hitachi, Ltd.",
+      jaDetail: "研究員",
+      enDetail: "Researcher",
       schemaType: "Organization",
       schemaName: "Hitachi, Ltd."
     },

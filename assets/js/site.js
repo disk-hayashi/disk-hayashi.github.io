@@ -8,12 +8,14 @@
 
     if (!search || !type || !cards.length) return;
 
+    const normalize = value => value.normalize("NFKC").toLowerCase().trim();
+    const compact = value => normalize(value).replace(/[\s-]+/g, "");
     const applyFilters = () => {
-      const query = search.value.trim().toLowerCase();
+      const query = normalize(search.value);
       let totalVisible = 0;
 
       for (const card of cards) {
-        const matchesQuery = !query || card.dataset.query.includes(query);
+        const matchesQuery = !query || normalize(card.dataset.query).includes(query) || (compact(query) !== "" && compact(card.dataset.query).includes(compact(query)));
         const matchesType = !type.value || card.dataset.status.split(" ").includes(type.value);
         card.hidden = !(matchesQuery && matchesType);
         if (!card.hidden) totalVisible += 1;
@@ -29,8 +31,8 @@
 
       if (status) {
         status.textContent = document.documentElement.lang === "ja"
-          ? `${totalVisible}件の特許を表示しています。`
-          : `Showing ${totalVisible} patents.`;
+          ? `国内特許 ${totalVisible}件を表示`
+          : `Showing ${totalVisible} Japanese patent records`;
       }
     };
 

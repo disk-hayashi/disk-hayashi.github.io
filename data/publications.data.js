@@ -55,6 +55,7 @@ international: [
 ],
 domestic: [
     {
+    "id": "acfi-detr-2026",
     "jaTitle": "ACFI-DETR：適応的クロススケール特徴統合による衛星画像物体検出モデル",
     "enTitle": "ACFI-DETR: Satellite Image Object Detection Model with Adaptive Cross-scale Feature Integration",
     "authors": "Daisuke Hayashi, Hirohisa Hioki",
