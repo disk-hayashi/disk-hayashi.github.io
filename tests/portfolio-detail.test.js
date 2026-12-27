@@ -94,7 +94,7 @@ test("career retains affiliation without an added job-title label, verifiable cr
 test("all ten pages have one H1 and existing internal links resolve", () => {
   for (const lang of ["ja", "en"]) {
     for (const route of ["", "publications", "projects", "patents", "career"]) {
-      assert.equal([...html(route, lang).matchAll(/<h1\b/g)].length, 1);
+      assert.equal([...html(route, lang).matchAll(/<h1\b/g)].length, 1, `${lang}/${route || "home"}`);
     }
   }
 });

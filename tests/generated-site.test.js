@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const os = require("node:os");
 const { execFileSync } = require("node:child_process");
 
 const root = path.resolve(__dirname, "..");
@@ -97,10 +98,27 @@ test("every internal href and src resolves to generated content", () => {
   }
 });
 
-test("repeated builds are deterministic", () => {
-  execFileSync(process.execPath, ["build.js"]);
-  const first = fs.readFileSync("index.html", "utf8");
-  execFileSync(process.execPath, ["build.js"]);
-  assert.equal(fs.readFileSync("index.html", "utf8"), first);
-  assert.match(first, /site\.css\?v=[a-f0-9]{12}/);
+test("repeated isolated builds generate identical outputs for all ten routes", () => {
+  // node:test runs test files concurrently. Build in an isolated directory so
+  // the other tests never read generated HTML while it is being overwritten.
+  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), "profile-site-build-"));
+  try {
+    for (const name of ["build.js", "site.config.js", "data", "lib", "partials", "assets"]) {
+      fs.cpSync(path.join(root, name), path.join(workspace, name), { recursive: true });
+    }
+    const files = [
+      ...routes.map(route => path.relative(root, routeFile(route))),
+      "sitemap.xml",
+      "robots.txt",
+    ];
+    const build = () => execFileSync(process.execPath, ["build.js"], { cwd: workspace });
+    const read = file => fs.readFileSync(path.join(workspace, file), "utf8");
+    build();
+    const first = new Map(files.map(file => [file, read(file)]));
+    build();
+    for (const file of files) assert.equal(read(file), first.get(file), file);
+    assert.match(first.get("index.html"), /site\.css\?v=[a-f0-9]{12}/);
+  } finally {
+    fs.rmSync(workspace, { recursive: true, force: true });
+  }
 });
