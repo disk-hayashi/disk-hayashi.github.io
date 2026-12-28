@@ -88,11 +88,11 @@ module.exports = [
       },
       {
         "title": {
-          "ja": "くらしのラボ",
-          "en": "Lifestyle Lab"
+          "ja": "日立製品ページ",
+          "en": "Hitachi Product Page"
         },
         "kind": "official",
-        "url": "https://corp.hitachi-gls.co.jp/_ct/17703307"
+        "url": "https://www.kadenova.global/ja-jp/hitachi/rei/lineup/rhxcc62v/feature07.html"
       },
       {
         "title": {
