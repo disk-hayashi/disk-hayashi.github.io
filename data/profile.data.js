@@ -1,10 +1,14 @@
 module.exports = {
+  // Public identity used in search metadata and structured data.
+  name: { ja: "林 大介", en: "Daisuke Hayashi" },
   // Shared by the home page, metadata and OGP generator.
   focusAreas: ["Computer Vision", "Machine Learning", "Object Detection", "Remote Sensing"],
+  // Japanese translations of the same focus areas, used for Japanese search metadata.
+  focusAreasJa: ["コンピュータビジョン", "機械学習", "物体検出", "リモートセンシング"],
   // Current research focus, rendered on both overview pages.
   researchSummary: {
-    ja: "リモートセンシング画像の物体検出を中心に、マルチスケール特徴表現と深層学習に基づく検出モデルの研究に取り組んでいます。",
-    en: "My research focuses on object detection in remote sensing images, particularly multi-scale feature refinement and deep learning-based detection."
+    ja: "コンピュータビジョン・機械学習を専門とし、リモートセンシング画像の物体検出に向けたマルチスケール特徴表現と深層学習に基づく検出モデルを研究しています。",
+    en: "My research focuses on computer vision and machine learning, particularly multi-scale feature refinement and deep learning-based object detection in remote sensing images."
   },
   // Reference a publication ID from publications.data.js.
   featuredPublicationId: "acfi-detr-2026",
@@ -37,7 +41,8 @@ module.exports = {
       jaTitle: "株式会社日立製作所 研究開発グループ",
       enTitle: "Research & Development Group, Hitachi, Ltd.",
       schemaType: "Organization",
-      schemaName: "Hitachi, Ltd."
+      schemaName: "Hitachi, Ltd.",
+      shortName: { ja: "日立製作所", en: "Hitachi" }
     },
     {
       label: "ACADEMIC PROGRAM",
@@ -47,7 +52,8 @@ module.exports = {
       jaDetail: "大学院人間・環境学研究科",
       enDetail: "Graduate School of Human and Environmental Studies",
       schemaType: "CollegeOrUniversity",
-      schemaName: "Kyoto University"
+      schemaName: "Kyoto University",
+      shortName: { ja: "京都大学", en: "Kyoto University" }
     }
   ]
 };

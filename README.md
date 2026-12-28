@@ -19,7 +19,7 @@ npm ci
 
 | ファイル | 内容 |
 | --- | --- |
-| `data/profile.data.js` | プロフィールリンク（ORCID等）、所属・学歴、研究分野（OGP共通）、現在の研究テーマ |
+| `data/profile.data.js` | プロフィールリンク（ORCID等）、所属・学歴、研究分野（検索メタデータ・OGP共通）、現在の研究テーマ |
 | `data/publications.data.js` | 論文・国際会議・国内会議 |
 | `data/patents.data.js` | 特許 |
 | `data/products.data.js` | 製品化プロジェクト |
@@ -36,7 +36,7 @@ npm ci
 
 ### 日常的な更新の早見表
 
-- ORCID・その他プロフィールリンク、所属や研究分野・研究テーマを更新する → `data/profile.data.js`（日英ページに自動反映。リンクと所属は構造化データにも反映し、研究分野はOGP画像と共通管理）
+- ORCID・その他プロフィールリンク、所属や研究分野・研究テーマを更新する → `data/profile.data.js`（日英ページに自動反映。氏名・リンク・所属・研究分野は検索メタデータと構造化データにも反映し、研究分野はOGP画像と共通管理）
 - 論文・学会発表を追加する → `data/publications.data.js`（トップページの注目研究発表は `data/profile.data.js` の `featuredPublicationId` から既存業績の `id` を指定）
 - 特許を追加・更新する → `data/patents.data.js`
 - 製品化プロジェクトを追加する → `data/products.data.js`（研究開発内容と製品への適用、情報源の分類、採用特許の公開番号を設定。特許詳細と公式データベースへのリンクは `data/patents.data.js` から自動生成）
@@ -53,6 +53,13 @@ npm ci
 ### 日英リンクの記述ルール
 
 研究発表の `publicationLinks` と製品化の `links` は、両言語で同じリンク先なら `url` を一度だけ書き、異なる場合だけ `urls: { ja, en }` を指定します。製品化のリンク名は `title: { ja, en }`、分類は `kind: "official"` または `"media"` です。論文は正式な DOI が確認できれば DOI を優先し、必要に応じて掲載ページや PDF へのリンクを追加します。
+
+### 検索エンジン向けの設定
+
+- トップページのタイトルと説明文は `data/profile.data.js` の氏名、研究分野（`focusAreas` / `focusAreasJa`）、所属の短縮名（`shortName`）から日英それぞれ自動生成します。
+- 構造化データは `lib/render.js` で生成します。共通の研究者IDを使用し、ORCID等のプロフィール、研究分野、所属を実際の公開内容と合わせます。サイト名の `WebSite` データはルートのトップページに出力します。
+- サイトアイコンは固定URL `assets/images/favicon.png`（96×96 px）を使用します。
+- サイトマップと日本語・英語間の相互リンクはビルド時に生成します。公開後、必要に応じて Google Search Console でURL検査またはインデックス登録のリクエストを行ってください。検索表示・順位の反映は Google に依存します。
 
 ## 開発コマンド
 

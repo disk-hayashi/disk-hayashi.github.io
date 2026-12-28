@@ -60,7 +60,7 @@ test("staged deployment contains all expected routes, no source files, and no st
   stageSite();
   assert.equal(routes.length, 10);
   for (const file of files) assert.deepEqual(fs.readFileSync(path.join("dist", file)), fs.readFileSync(file));
-  for (const file of ["assets/css/site.css", "assets/js/site.js", "assets/images/og-profile.png", "assets/images/profile.jpg"]) {
+  for (const file of ["assets/css/site.css", "assets/js/site.js", "assets/images/og-profile.png", "assets/images/profile.jpg", "assets/images/favicon.png"]) {
     assert.deepEqual(fs.readFileSync(path.join("dist", file)), fs.readFileSync(file));
   }
   for (const file of ["stale.html", "README.md", "build.js", "package.json", "scripts", "data", "tests", "lib", "partials", "docs", ".github", ".git", "template.html", "node_modules"]) {
