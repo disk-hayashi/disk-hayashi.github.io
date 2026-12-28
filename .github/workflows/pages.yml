@@ -17,6 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout
@@ -25,13 +26,23 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
+          cache: npm
 
-      - name: Test
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Test and build
         run: npm test
 
-      - name: Build
-        run: npm run build
+      - name: Stage public files
+        run: npm run stage
+
+      - name: Install Chromium
+        run: npx --no-install playwright install --with-deps chromium
+
+      - name: Responsive browser tests
+        run: npm run test:browser
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -39,7 +50,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
 
   deploy:
     environment:

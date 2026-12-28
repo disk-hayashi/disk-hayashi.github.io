@@ -1,4 +1,6 @@
 module.exports = {
+  // Shared by the home page, metadata and OGP generator.
+  focusAreas: ["Computer Vision", "Machine Learning", "Object Detection", "Remote Sensing"],
   // Current research focus, rendered on both overview pages.
   researchSummary: {
     ja: "リモートセンシング画像の物体検出を中心に、マルチスケール特徴表現と深層学習に基づく検出モデルの研究に取り組んでいます。",

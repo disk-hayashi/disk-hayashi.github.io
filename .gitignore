@@ -15,3 +15,6 @@ Thumbs.db
 .serve/
 .cache/
 coverage/
+
+# GitHub Pages staging output
+dist/

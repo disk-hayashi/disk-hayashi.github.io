@@ -16,6 +16,12 @@ const buildVersion = crypto
   .digest("hex")
   .slice(0, 12);
 
+// Version social previews when generated artwork or the portrait changes.
+const ogImageVersion = crypto.createHash("sha256")
+  .update(fs.readFileSync(path.join(__dirname, "assets/images/og-profile.svg")))
+  .update(fs.readFileSync(path.join(__dirname, "assets/images/profile.jpg")))
+  .digest("hex").slice(0, 12);
+
 function outputPathFromUrlPath(urlPath) {
   return urlPath === "/" ? "index.html" : path.join(urlPath.replace(/^\//, ""), "index.html");
 }
@@ -44,7 +50,7 @@ ${entries.join("\n")}
 for (const page of pages) {
   for (const lang of ["en", "ja"]) {
     const output = outputPathFromUrlPath(page.path[lang]);
-    write(output, renderPage({ page, lang, model, config, buildVersion }));
+    write(output, renderPage({ page, lang, model, config, buildVersion, ogImageVersion }));
     console.log(`Generated: ${output}`);
   }
 }

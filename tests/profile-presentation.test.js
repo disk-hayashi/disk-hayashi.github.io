@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
+const { localizedUrl } = require("../lib/localized-links.js");
 const siteData = require("../data/site.data.js");
 const { createSiteModel, validateSiteData } = require("../lib/site-model.js");
 const { pages, renderPage } = require("../lib/render.js");
@@ -68,8 +69,9 @@ test("product deployment headings and metadata follow the new terminology while 
     assert.equal([...html.matchAll(/<article class="product-hero-card /g)].length, siteData.topProductCards.length);
     for (const item of siteData.topProductCards) {
       const patent = siteData.patents.find(p => p.publicationNumber === item.adoptedPatent.publicationNumber);
-      for (const link of [...item.links[lang], patent]) {
-        assert.ok(html.includes('href="' + link.url + '"'), link.url);
+      for (const link of [...item.links, patent]) {
+        const url = localizedUrl(link, lang);
+        assert.ok(html.includes('href="' + url + '"'), url);
       }
     }
   }

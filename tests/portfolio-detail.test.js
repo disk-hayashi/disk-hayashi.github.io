@@ -38,7 +38,7 @@ test("portfolio references must target existing records and source classificatio
   edited.topProductCards[0].adoptedPatent.publicationNumber = "特開2020-000000";
   assert.throws(() => validateSiteData(edited), /must reference a product-used patent/);
   const invalidSource = structuredClone(siteData);
-  invalidSource.topProductCards[0].links.en[0].kind = "unknown";
+  invalidSource.topProductCards[0].links[0].kind = "unknown";
   assert.throws(() => validateSiteData(invalidSource), /kind must be official or media/);
   const invalidFeatured = structuredClone(siteData);
   invalidFeatured.profile.featuredPublicationId = "missing";

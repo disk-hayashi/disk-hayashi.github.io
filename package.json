@@ -1,13 +1,22 @@
 {
   "scripts": {
-    "build": "node build.js",
+    "build": "node scripts/create-og-image.js && node build.js",
     "test": "npm run build && node --test tests/*.test.js",
     "check": "npm run build && node --test tests/generated-site.test.js",
     "og:image": "node scripts/create-og-image.js",
-    "dev": "node build.js && npx serve ."
+    "dev": "npm run build && npm run stage && serve dist",
+    "stage": "node scripts/stage-site.js",
+    "test:browser": "node scripts/test-browser.js",
+    "check:links": "node scripts/check-external-links.js"
   },
   "devDependencies": {
-    "serve": "latest",
-    "sharp": "^0.34.4"
-  }
+    "playwright": "1.62.1",
+    "serve": "14.2.6",
+    "sharp": "0.34.4"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "name": "disk-hayashi-profile-site",
+  "private": true
 }

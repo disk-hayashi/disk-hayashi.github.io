@@ -1,0 +1,23 @@
+name: Check External Links
+
+on:
+  schedule:
+    - cron: "30 0 * * 1" # Weekly, Monday 09:30 JST.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Generate current HTML
+        run: node build.js
+      - name: Check external links (separate from deployment)
+        run: npm run check:links
